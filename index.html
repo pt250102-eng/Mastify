@@ -98,7 +98,7 @@ function postCard(p){
  <b>${safe(p.name)}</b> ${safe(p.caption)}
  </div>`;
 }
-
+  
  function like(btn){
  const liked = btn.dataset.liked === 'true';
  const count = Number(btn.dataset.count || 0);
