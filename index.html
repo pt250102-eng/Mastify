@@ -91,7 +91,7 @@ function postCard(p){
  :`<img class="media" src="${p.media}">`):
  `<div style="height:220px;display:grid;place-items:center;font-size:65px;background:#39215b">✨</div>`}
  <div class="actions">
- <button onclick="like(this)">♡</button>
+ <button data-count="0" data-liked="false" onclick="like(this)">♡ 0</button>
  <button onclick="comment()">♧</button>
  <button onclick="toast('Share option coming soon')">➤</button>
  </div>
@@ -99,10 +99,16 @@ function postCard(p){
  </div>`;
 }
 
-function like(btn){
- btn.textContent=btn.textContent==='♡'?'♥':'♡';
- btn.style.color=btn.textContent==='♥'?'#fb4f9b':'white';
-}
+ function like(btn){
+ const liked = btn.dataset.liked === 'true';
+ const count = Number(btn.dataset.count || 0);
+
+ btn.dataset.liked = String(!liked);
+ btn.dataset.count = String(liked ? count - 1 : count + 1);
+
+ btn.textContent = (liked ? '♡ ' : '♥ ') + btn.dataset.count;
+ btn.style.color = liked ? 'white' : '#fb4f9b';
+ }
 
 function comment(){
  let c=prompt('Write your comment');
