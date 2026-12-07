@@ -1,63 +1,251 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10091f">
 <title>Mastify</title>
 <style>
-:root{--bg:#0d0915;--panel:#181126;--panel2:#211735;--purple:#8b5cf6;--pink:#d946ef;--text:#fff;--muted:#b9accd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-.app{max-width:480px;margin:auto;min-height:100dvh;background:linear-gradient(180deg,#120b20,#0d0915 35%)}
-header{position:sticky;top:0;z-index:5;padding:15px 17px;background:#10091fee;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
-.brand{font-size:25px;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#c4a5ff,#e879f9);color:transparent;background-clip:text}
-.iconbtn{border:0;background:#261a3a;color:white;border-radius:13px;padding:9px 12px;font-size:18px}
-main{padding:14px 13px 90px}.stories{display:flex;gap:13px;overflow:auto;padding:5px 0 16px}
-.story{min-width:66px;text-align:center;font-size:11px;color:var(--muted)}.ring{width:58px;height:58px;border-radius:50%;padding:3px;margin:auto auto 5px;background:linear-gradient(135deg,#8b5cf6,#ec4899,#f59e0b)}
-.avatar{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#302344;border:2px solid #10091f;font-weight:800;font-size:20px}
-.card{background:var(--panel);border:1px solid #ffffff12;border-radius:19px;overflow:hidden;margin:0 0 17px}
-.posthead{display:flex;align-items:center;gap:10px;padding:12px}.smallavatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#db2777);font-weight:800}
-.username{font-weight:750}.sub{font-size:11px;color:var(--muted)}.dots{margin-left:auto;color:var(--muted)}
-.postimg{height:300px;display:grid;place-items:center;font-size:72px;background:radial-gradient(circle at 30% 25%,#6843a6,#24143d 55%,#10091f);position:relative}
-.postimg.alt{background:radial-gradient(circle at 70% 30%,#9d456e,#37204f 55%,#120b20)}
-.postimg span{filter:drop-shadow(0 8px 20px #0008)}.postimg small{position:absolute;bottom:13px;left:14px;font-size:12px;color:#fff;background:#0006;padding:6px 10px;border-radius:20px}
-.actions{display:flex;gap:16px;padding:11px 13px 3px;font-size:23px}.actions button{border:0;background:none;color:white;font-size:23px;padding:0}.actions .liked{color:#fb4f9b}
-.posttext{padding:7px 13px 14px;font-size:13px}.muted{color:var(--muted)}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#120c20f5;backdrop-filter:blur(15px);border-top:1px solid #ffffff18;z-index:10}
-.nav button{background:none;border:0;color:#bbaed0;font-size:11px;display:grid;gap:3px;justify-items:center;min-width:52px}.nav b{font-size:21px}.nav button.active{color:#c4a5ff}
-.pageTitle{font-size:20px;font-weight:800;margin:5px 0 14px}.panel{background:var(--panel);padding:16px;border-radius:18px;border:1px solid #ffffff14;margin-bottom:13px}
-.primary{border:0;border-radius:13px;padding:12px 16px;color:white;font-weight:800;background:linear-gradient(100deg,#7c3aed,#c026d3);width:100%}
-input,textarea{width:100%;background:#100a1b;border:1px solid #44335e;color:white;padding:12px;border-radius:12px;margin:7px 0 12px;font:inherit}
-.reel{height:calc(100dvh - 150px);min-height:440px;border-radius:20px;display:flex;align-items:end;padding:18px;background:linear-gradient(0deg,#080510 2%,transparent 65%),radial-gradient(circle at 55% 30%,#9b4c89,#42246a 48%,#130c20);position:relative}
-.reel .big{position:absolute;inset:0;display:grid;place-items:center;font-size:100px;opacity:.9}
-.reelinfo{position:relative;z-index:1;max-width:78%}.reelactions{position:absolute;right:15px;bottom:28px;display:grid;gap:18px;text-align:center;font-size:21px}
-.profiletop{text-align:center}.profilelogo{width:82px;height:82px;border-radius:27px;margin:auto auto 10px;display:grid;place-items:center;font-size:43px;font-weight:900;background:linear-gradient(135deg,#6d28d9,#d946ef);box-shadow:0 8px 35px #8b5cf655}
-.stats{display:flex;justify-content:space-around;margin:18px 0}.stats strong{display:block;font-size:18px}.gridposts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.gridposts div{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#39215b,#8b5cf6)}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#302344;padding:10px 15px;border-radius:20px;display:none;z-index:20}
+:root{--bg:#0d0915;--panel:#181126;--purple:#8b5cf6;--pink:#d946ef;--text:#fff;--muted:#b9accd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui}
+.app{max-width:480px;margin:auto;min-height:100vh}
+header{position:sticky;top:0;background:#10091fee;padding:17px;display:flex;justify-content:space-between;z-index:5}
+.brand{font-size:26px;font-weight:900;background:linear-gradient(90deg,#fff,#d946ef);color:transparent;background-clip:text}
+main{padding:14px 13px 90px}
+.panel,.card{background:var(--panel);padding:16px;border-radius:18px;margin-bottom:15px;border:1px solid #ffffff18}
+.title{font-size:21px;font-weight:800;margin-bottom:15px}
+button{cursor:pointer}
+.primary{background:linear-gradient(100deg,#7c3aed,#c026d3);color:white;border:0;border-radius:13px;padding:13px;font-weight:bold;width:100%}
+input,textarea{width:100%;background:#100a1b;border:1px solid #44335e;color:white;padding:12px;border-radius:12px;margin:7px 0 13px;font:inherit}
+.muted{color:var(--muted)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;background:#120c20;padding:12px 3px;z-index:10}
+.nav button{background:none;border:0;color:#bbaed0;font-size:12px}
+.nav button.active{color:#c4a5ff}
+.nav b{display:block;font-size:23px}
+.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#db2777);display:grid;place-items:center;margin:auto;font-size:30px;font-weight:bold}
+.stats{display:flex;justify-content:space-around;margin:20px 0;text-align:center}
+.stats strong{display:block;font-size:20px}
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.smallavatar{background:#922cbd;border-radius:50%;padding:10px;font-weight:bold}
+.media{width:100%;max-height:420px;object-fit:contain;background:#10091f;border-radius:12px}
+.actions{display:flex;gap:18px;padding:12px 0;font-size:23px}
+.actions button{background:none;color:white;border:0;font-size:22px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#302344;padding:12px 18px;border-radius:20px;display:none;z-index:20}
 </style>
 </head>
-<body><div class="app">
-<header><div class="brand">Mastify</div><div><button class="iconbtn" onclick="toast('Notifications demo')">♧</button> <button class="iconbtn" onclick="toast('Messages demo')">✉</button></div></header>
+<body>
+<div class="app">
+<header><div class="brand">Mastify</div><div>♧　✉</div></header>
 <main id="content"></main>
 <nav class="nav">
-<button class="active" data-page="home" onclick="go('home',this)"><b>⌂</b>Home</button>
-<button data-page="reels" onclick="go('reels',this)"><b>▣</b>Reels</button>
-<button data-page="create" onclick="go('create',this)"><b>＋</b>Create</button>
-<button data-page="activity" onclick="go('activity',this)"><b>♡</b>Activity</button>
-<button data-page="profile" onclick="go('profile',this)"><b>◉</b>Profile</button>
-</nav><div class="toast" id="toast"></div></div>
+<button class="active" onclick="go('home',this)"><b>⌂</b>Home</button>
+<button onclick="go('reels',this)"><b>▣</b>Reels</button>
+<button onclick="go('create',this)"><b>＋</b>Create</button>
+<button onclick="go('activity',this)"><b>♡</b>Activity</button>
+<button onclick="go('profile',this)"><b>◉</b>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+
 <script>
 const content=document.getElementById('content');
-function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
-function post(name,initial,caption,emoji,alt=false){return `<article class="card"><div class="posthead"><div class="smallavatar">${initial}</div><div><div class="username">${name}</div><div class="sub">Suggested for you · 2h</div></div><div class="dots">•••</div></div><div class="postimg ${alt?'alt':''}"><span>${emoji}</span><small>#Mastify #ShareYourVibe</small></div><div class="actions"><button onclick="like(this)">♡</button><button onclick="toast('Comments are a demo feature')">♧</button><button onclick="toast('Share feature coming soon')">➤</button><button style="margin-left:auto" onclick="toast('Saved to demo collection')">♧</button></div><div class="posttext"><b>${name}</b> ${caption}<div class="muted" style="margin-top:5px">View all comments</div></div></article>`}
-function like(b){b.classList.toggle('liked');b.textContent=b.classList.contains('liked')?'♥':'♡'}
-function go(page,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');render(page)}
-function render(page){
-if(page==='home'){content.innerHTML=`<div class="stories">${[['＋','Your story'],['R','Riya'],['A','Aman'],['P','Priya'],['K','Karan'],['S','Simran']].map((s,i)=>`<div class="story"><div class="ring"><div class="avatar">${s[0]}</div></div>${s[1]}</div>`).join('')}</div><div class="pageTitle">For you ✨</div>${post('Aman Verma','A','Good vibes only. Enjoying the little things!','🌅')}${post('Riya Sharma','R','A little colour makes every day brighter.','🌸',true)}`}
-else if(page==='reels'){content.innerHTML=`<div class="pageTitle">Reels <span class="muted">· For you</span></div><div class="reel"><div class="big">🎬</div><div class="reelinfo"><b>@travel_diary</b><p>Chasing sunsets and collecting memories ✨</p><span class="muted">#travel #vibes #Mastify</span></div><div class="reelactions"><div onclick="toast('Liked reel')">♥<small> 12.5k</small></div><div onclick="toast('Comments demo')">☏<small> 428</small></div><div onclick="toast('Shared')">➤</div></div></div>`}
-else if(page==='create'){content.innerHTML=`<div class="pageTitle">Create a post ＋</div><div class="panel"><label>Write a caption</label><textarea id="caption" rows="4" placeholder="What's happening?"></textarea><label>Choose a photo or video (preview only)</label><input id="media" type="file" accept="image/*,video/*"><div id="preview" class="muted"></div><button class="primary" onclick="toast('Demo only — sign-in and server setup needed to publish')">Share post</button></div><div class="panel"><b>Coming next</b><p class="muted">Real uploads, comments, likes and accounts will be connected to a secure backend.</p></div>`;document.getElementById('media').onchange=e=>{let f=e.target.files[0];document.getElementById('preview').textContent=f?'Selected: '+f.name:'No file selected'}}
-else if(page==='activity'){content.innerHTML=`<div class="pageTitle">Activity</div><div class="panel">💜 <b>Welcome to Mastify!</b><p class="muted">Your likes, follows and notifications will appear here.</p></div><div class="panel">🔔 <b>Stay connected</b><p class="muted">Notification service will be added with account setup.</p></div>`}
-else if(page==='profile'){content.innerHTML=`<div class="panel profiletop"><div class="profilelogo">M</div><h2 style="margin:5px">Mastify Creator</h2><div class="muted">@your_username</div><p>Share Your Vibe ✨</p><div class="stats"><div><strong>0</strong><span class="muted">Posts</span></div><div><strong>0</strong><span class="muted">Followers</span></div><div><strong>0</strong><span class="muted">Following</span></div></div><button class="primary" onclick="toast('Profile editing coming soon')">Edit profile</button></div><div class="gridposts">${['🌄','🎨','🎧','🌴','📸','✨'].map(x=>`<div>${x}</div>`).join('')}</div>`}
+
+let profile=JSON.parse(localStorage.getItem('mastifyProfile')||'null')||{
+ name:'Mastify Creator',
+ username:'your_username',
+ bio:'Share Your Vibe ✨'
+};
+
+let posts=[];
+
+function toast(msg){
+ let t=document.getElementById('toast');
+ t.textContent=msg;
+ t.style.display='block';
+ setTimeout(()=>t.style.display='none',2000);
 }
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function go(page,el){
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(el)el.classList.add('active');
+ render(page);
+}
+
+function postCard(p){
+ return `<div class="card">
+ <div class="posthead">
+ <div class="smallavatar">${safe(p.name[0]||'M')}</div>
+ <div><b>${safe(p.name)}</b><div class="muted">@${safe(p.username)}</div></div>
+ </div>
+ ${p.media?(p.type==='video'
+ ?`<video class="media" src="${p.media}" controls></video>`
+ :`<img class="media" src="${p.media}">`):
+ `<div style="height:220px;display:grid;place-items:center;font-size:65px;background:#39215b">✨</div>`}
+ <div class="actions">
+ <button onclick="like(this)">♡</button>
+ <button onclick="comment()">♧</button>
+ <button onclick="toast('Share option coming soon')">➤</button>
+ </div>
+ <b>${safe(p.name)}</b> ${safe(p.caption)}
+ </div>`;
+}
+
+function like(btn){
+ btn.textContent=btn.textContent==='♡'?'♥':'♡';
+ btn.style.color=btn.textContent==='♥'?'#fb4f9b':'white';
+}
+
+function comment(){
+ let c=prompt('Write your comment');
+ if(c)toast('Comment added in demo');
+}
+
+function render(page){
+ if(page==='home'){
+ content.innerHTML=`
+ <div class="panel">
+ <b>Stories ✨</b>
+ <p class="muted">＋ Your story　 Riya　 Aman　 Priya</p>
+ </div>
+ <div class="title">For you ✨</div>
+ ${posts.map(postCard).join('')}
+ ${postCard({name:'Aman Verma',username:'aman',caption:'Good vibes only! Enjoying life ✨'})}
+ ${postCard({name:'Riya Sharma',username:'riya',caption:'A little colour makes every day brighter 🌸'})}`;
+ }
+
+ else if(page==='profile'){
+ content.innerHTML=`
+ <div class="panel" style="text-align:center">
+ <div class="avatar">${safe(profile.name[0]||'M')}</div>
+ <h2>${safe(profile.name)}</h2>
+ <div class="muted">@${safe(profile.username)}</div>
+ <p>${safe(profile.bio)}</p>
+ <div class="stats">
+ <div><strong>${posts.length}</strong>Posts</div>
+ <div><strong>0</strong>Followers</div>
+ <div><strong>0</strong>Following</div>
+ </div>
+ <button class="primary" onclick="render('edit')">Edit Profile</button>
+ </div>
+ <div class="title">My Posts</div>
+ ${posts.map(postCard).join('')||'<p class="muted">No posts yet.</p>'}`;
+ }
+
+ else if(page==='edit'){
+ content.innerHTML=`
+ <div class="title">Edit Profile</div>
+ <form class="panel" onsubmit="saveProfile(event)">
+ <label>Name</label>
+ <input id="pname" value="${safe(profile.name)}" required>
+ <label>Username</label>
+ <input id="puser" value="${safe(profile.username)}" required>
+ <label>Bio</label>
+ <textarea id="pbio" rows="4">${safe(profile.bio)}</textarea>
+ <button class="primary">Save Profile</button>
+ </form>
+ <button class="primary" onclick="render('profile')">Cancel</button>`;
+ }
+
+ else if(page==='create'){
+ content.innerHTML=`
+ <div class="title">Create a Post ＋</div>
+ <form class="panel" onsubmit="publishPost(event)">
+ <label>Write Caption</label>
+ <textarea id="caption" rows="4" placeholder="What's happening?"></textarea>
+ <label>Choose Photo or Video</label>
+ <input id="media" type="file" accept="image/*,video/*">
+ <div id="preview" class="muted"></div>
+ <button class="primary">Share Post</button>
+ </form>`;
+ document.getElementById('media').onchange=preview;
+ }
+
+ else if(page==='reels'){
+ content.innerHTML=`
+ <div class="title">Reels ✨</div>
+ <div class="panel" style="text-align:center;padding:90px 15px">
+ <div style="font-size:75px">🎬</div>
+ <h2>Mastify Reels</h2>
+ <p class="muted">Short videos and creative moments.</p>
+ </div>`;
+ }
+
+ else if(page==='activity'){
+ content.innerHTML=`
+ <div class="title">Activity ♡</div>
+ <div class="panel">💜 Welcome to Mastify!</div>`;
+ }
+}
+
+function saveProfile(e){
+ e.preventDefault();
+ profile={
+ name:document.getElementById('pname').value.trim(),
+ username:document.getElementById('puser').value.trim().replace(/^@/,''),
+ bio:document.getElementById('pbio').value.trim()
+ };
+ localStorage.setItem('mastifyProfile',JSON.stringify(profile));
+ toast('Profile saved!');
+ render('profile');
+}
+
+let selectedMedia=null;
+let selectedType='image';
+
+function preview(e){
+ let f=e.target.files[0];
+ if(!f)return;
+ if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){
+ toast('Please choose a photo or video');
+ return;
+ }
+ if(f.size>1024*1024){
+ toast('Please choose a file under 1 MB');
+ e.target.value='';
+ return;
+ }
+ selectedType=f.type.startsWith('video/')?'video':'image';
+ let reader=new FileReader();
+ reader.onload=()=>{
+ selectedMedia=reader.result;
+ document.getElementById('preview').innerHTML=
+ selectedType==='image'
+ ?`<img class="media" src="${selectedMedia}">`
+ :`<video class="media" src="${selectedMedia}" controls></video>`;
+ };
+ reader.readAsDataURL(f);
+}
+
+function publishPost(e){
+ e.preventDefault();
+ let caption=document.getElementById('caption').value.trim();
+ if(!caption&&!selectedMedia){
+ toast('Add a caption or choose media');
+ return;
+ }
+ posts.unshift({
+ name:profile.name,
+ username:profile.username,
+ caption,
+ media:selectedMedia,
+ type:selectedType
+ });
+ selectedMedia=null;
+ selectedType='image';
+ toast('Post added!');
+ go('home');
+}
+
 render('home');
-</script></body></html>
+</script>
+</body>
+</html>
